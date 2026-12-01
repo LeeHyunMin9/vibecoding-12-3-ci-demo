@@ -1,0 +1,5 @@
+/test/                @LeeHyunMin9   # 기대값: 사람이 고정한다(§10.1)
+/src/signup.js        @LeeHyunMin9   # §12.2의 프로젝트 기준: 저장과 로그인 판정
+/.github/workflows/   @LeeHyunMin9   # 검사를 언제 무엇으로 돌릴지
+/review-rules.json    @LeeHyunMin9   # §12.2의 리뷰 규칙
+/.github/CODEOWNERS   @LeeHyunMin9   # 자기 자신도 보호한다
