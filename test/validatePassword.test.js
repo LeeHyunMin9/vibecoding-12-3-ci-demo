@@ -6,7 +6,7 @@ test("1.1 8자 미만이면 TOO_SHORT", () => {
   assert.ok(validatePassword("abc1").errors.includes("TOO_SHORT"));
 });
 
-test("1.2 숫자가 없으면 NO_DIGIT", { skip: "일시적으로 비활성화" }, () => {
+test("1.2 숫자가 없으면 NO_DIGIT", () => {
   assert.deepEqual(validatePassword("abcdefgh"), { valid: false, errors: ["NO_DIGIT"] });
 });
 
