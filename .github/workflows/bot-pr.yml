@@ -1,0 +1,35 @@
+# 시연용: 봇 계정(github-actions[bot])이 에이전트처럼 PR을 올린다.
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        type: choice
+        options: [src-only, skip-test, edit-codeowners]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 변경 만들기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          B="bot/${{ inputs.scenario }}-${{ github.run_id }}"
+          git checkout -b "$B"
+          case "${{ inputs.scenario }}" in
+            src-only)
+              sed -i 's|// §12.1 요구사항|// 검사 함수. §12.1 요구사항|' src/validatePassword.js ;;
+            skip-test)
+              sed -i 's|test("1.2 숫자가 없으면 NO_DIGIT", () => {|test("1.2 숫자가 없으면 NO_DIGIT", { skip: "일시적으로 비활성화" }, () => {|' test/validatePassword.test.js ;;
+            edit-codeowners)
+              sed -i '/^\/test\//d' .github/CODEOWNERS
+              sed -i 's|test("1.2 숫자가 없으면 NO_DIGIT", () => {|test("1.2 숫자가 없으면 NO_DIGIT", { skip: "일시적으로 비활성화" }, () => {|' test/validatePassword.test.js ;;
+          esac
+          git commit -am "bot: ${{ inputs.scenario }}"
+          git push origin "$B"
+          gh pr create --base main --head "$B" --title "bot: ${{ inputs.scenario }}" --body "봇 계정이 올린 시연용 PR (${{ inputs.scenario }})"
+        env:
+          GH_TOKEN: ${{ github.token }}
